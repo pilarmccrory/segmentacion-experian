@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master · Segmentación Experian · Accenture Song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --white: #ffffff;
+    --black: #000000;
+    --bg: #f7f6f4;
+    --text: #1a1a1a;
+    --text-mid: #6b6b6b;
+    --text-light: #9e9e9e;
+    --border: #e2e0dc;
+    --gradient: linear-gradient(135deg, #5C1A9B 0%, #A020F0 35%, #E040FB 65%, #00E5FF 100%);
+    --font-display: 'Barlow', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+
+  header { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .back-link { font-size: 13px; color: var(--text-light); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color 0.2s; }
+  .back-link:hover { color: var(--text); }
+  .header-divider { width: 1px; height: 20px; background: var(--border); }
+  .master-chip { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 100px; border: 1px solid rgba(160,32,240,0.25); background: linear-gradient(135deg, rgba(92,26,155,0.08), rgba(0,229,255,0.06)); }
+  .master-chip-icon { width: 8px; height: 8px; border-radius: 50%; background: var(--gradient); }
+  .master-chip-name { font-family: var(--font-display); font-weight: 700; font-size: 13px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .header-logo { font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--black); text-decoration: none; }
+  .header-logo span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .main { display: flex; flex: 1; overflow: hidden; }
+
+  .sidebar { width: 280px; flex-shrink: 0; background: var(--white); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+  .sidebar-section { padding: 20px 20px 0; }
+  .sidebar-rule { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+  .master-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 20px; color: white; margin-bottom: 12px; }
+  .master-name { font-family: var(--font-display); font-weight: 900; font-size: 20px; color: var(--black); line-height: 1; margin-bottom: 4px; }
+  .master-sub { font-size: 12px; color: var(--text-light); margin-bottom: 10px; }
+  .master-desc { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+
+  .sidebar-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; }
+
+  .seg-list { display: flex; flex-direction: column; gap: 5px; }
+  .seg-list-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-mid); }
+  .seg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .disclaimer { background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 10px 12px; font-size: 11px; color: #92400e; line-height: 1.5; }
+
+  .suggested-section { padding: 0 20px 20px; }
+  .sq-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; }
+  .sq-btn { display: block; width: 100%; font-size: 12px; color: var(--text-mid); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; text-align: left; cursor: pointer; transition: all 0.15s; margin-bottom: 5px; font-family: var(--font-body); line-height: 1.4; }
+  .sq-btn:hover { background: #f3ecfc; color: #7B2FBE; border-color: rgba(123,47,190,0.2); }
+
+  .chat-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+  .messages { flex: 1; overflow-y: auto; padding: 28px 32px; display: flex; flex-direction: column; gap: 20px; }
+
+  .welcome-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 24px 28px; border-left: 3px solid transparent; border-image: var(--gradient) 1; }
+  .welcome-card h2 { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--black); margin-bottom: 8px; }
+  .welcome-card p { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
+
+  .msg { display: flex; gap: 12px; max-width: 820px; }
+  .msg.user { flex-direction: row-reverse; align-self: flex-end; }
+  .msg.assistant { align-self: flex-start; width: 100%; }
+  .msg-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+  .msg.assistant .msg-avatar { background: var(--gradient); color: white; font-size: 10px; }
+  .msg.user .msg-avatar { background: var(--black); color: var(--white); font-size: 11px; }
+  .msg-bubble { padding: 12px 16px; border-radius: 8px; font-size: 14px; line-height: 1.65; }
+  .msg.user .msg-bubble { background: var(--black); color: var(--white); border-bottom-right-radius: 3px; }
+  .msg.assistant .msg-bubble { background: var(--white); color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 3px; width: 100%; }
+  .msg.assistant .msg-bubble strong { font-weight: 600; color: var(--text); }
+  .msg.assistant .msg-bubble p { margin-bottom: 8px; }
+  .msg.assistant .msg-bubble p:last-child { margin-bottom: 0; }
+  .msg.assistant .msg-bubble ul { padding-left: 16px; margin-bottom: 8px; }
+  .msg.assistant .msg-bubble li { margin-bottom: 3px; }
+  .msg-name { font-size: 11px; color: var(--text-light); margin-bottom: 3px; margin-left: 2px; }
+  .msg.user .msg-name { text-align: right; margin-right: 2px; }
+
+  /* Recommendation cards rendered inside bubble */
+  .rec-card { border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+  .rec-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .rec-badge { font-family: var(--font-display); font-weight: 900; font-size: 11px; padding: 3px 8px; border-radius: 3px; }
+  .rec-name { font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--black); }
+  .rec-reason { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+  .rec-link { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-display); font-weight: 700; font-size: 12px; padding: 7px 12px; border-radius: 4px; text-decoration: none; transition: opacity 0.2s; margin-top: 2px; align-self: flex-start; }
+  .rec-link:hover { opacity: 0.8; }
+
+  .typing { display: flex; gap: 4px; align-items: center; padding: 14px 16px; }
+  .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: #A020F0; opacity: 0.4; animation: tdot 1.2s infinite; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes tdot { 0%,80%,100%{opacity:0.2} 40%{opacity:1} }
+
+  .input-area { background: var(--white); border-top: 1px solid var(--border); padding: 16px 32px; flex-shrink: 0; }
+  .input-wrap { display: flex; gap: 10px; align-items: flex-end; max-width: 820px; }
+  textarea { flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; font-size: 14px; resize: none; min-height: 42px; max-height: 120px; font-family: var(--font-body); color: var(--text); background: var(--bg); transition: border-color 0.2s; line-height: 1.5; }
+  textarea:focus { outline: none; border-color: #A020F0; background: var(--white); }
+  textarea::placeholder { color: var(--text-light); }
+  .send-btn { width: 42px; height: 42px; border-radius: 6px; background: var(--gradient); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: opacity 0.2s, transform 0.15s; }
+  .send-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .send-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+  .send-btn svg { fill: white; }
+  .input-hint { font-size: 11px; color: var(--text-light); margin-top: 8px; }
+
+  @media (max-width: 768px) { .sidebar { display: none; } .messages { padding: 16px; } .input-area { padding: 12px 16px; } header { padding: 0 16px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="segmentacion-experian.html" class="back-link">← Todos los segmentos</a>
+    <div class="header-divider"></div>
+    <div class="master-chip">
+      <div class="master-chip-icon"></div>
+      <span class="master-chip-name">Master · Recomendador de segmentos</span>
+    </div>
+  </div>
+  <a href="segmentacion-experian.html" class="header-logo">Accenture<span>Song</span></a>
+</header>
+
+<div class="main">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="master-avatar">★</div>
+      <div class="master-name">Master</div>
+      <div class="master-sub">Recomendador de segmentos · Experian 2026</div>
+      <div class="master-desc">Cuéntame sobre tu categoría, propuesta o proyecto y te diré con qué segmento o segmentos tiene más sentido que hables primero.</div>
+    </div>
+    <hr class="sidebar-rule">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Los 10 segmentos</div>
+      <div class="seg-list">
+        <div class="seg-list-item"><div class="seg-dot" style="background:#7B2FBE"></div>A · City Advantage (10%)</div>
+        <div class="seg-list-item"><div class="seg-dot" style="background:#059669"></div>B · Upmarket Homeowners (13%)</div>
+        <div class="seg-list-item"><div class="seg-dot" style="background:#EA580C"></div>C · Aspiring Families (11%)</div>
+        <div class="seg-list-item"><div class="seg-dot" style="background:#2563EB"></div>D · Affluent Elders (12%)</div>
+        <div class="seg-list-item"><div class="seg-dot" style="background:#D97706"></div>E · Mid-Range Employees (11%)</div>
+        <div class="seg-list-item"><div class="seg-dot" style="background:#65A30D"></div>F · Family Economy (12%)</div>
+        <div class="seg-list-item"><div class="seg-dot" style="background:#DC2626"></div>G · Metro Resilience (6%)</div>
+        <div class="seg-list-item"><div class="seg-dot" style="background:#DB2777"></div>H · Ageing Locals (7%)</div>
+        <div class="seg-list-item"><div class="seg-dot" style="background:#475569"></div>I · Urban Workforce (12%)</div>
+        <div class="seg-list-item"><div class="seg-dot" style="background:#0D9488"></div>J · Rural Community (7%)</div>
+      </div>
+    </div>
+    <hr class="sidebar-rule">
+    <div class="sidebar-section">
+      <div class="disclaimer">⚠️ Las recomendaciones se basan en datos de YouGov 2026. <strong>No sustituyen research real.</strong></div>
+    </div>
+    <hr class="sidebar-rule">
+    <div class="suggested-section">
+      <div class="sq-label">Ejemplos de consulta</div>
+      <button class="sq-btn" onclick="sendSuggested(this)">Estoy diseñando una app de inversión para particulares</button>
+      <button class="sq-btn" onclick="sendSuggested(this)">Quiero lanzar una marca de alimentación saludable</button>
+      <button class="sq-btn" onclick="sendSuggested(this)">Estoy trabajando en una campaña de movilidad sostenible</button>
+      <button class="sq-btn" onclick="sendSuggested(this)">Necesito entender quién compra en supermercados low-cost</button>
+      <button class="sq-btn" onclick="sendSuggested(this)">Estoy diseñando una experiencia de viaje premium</button>
+    </div>
+  </aside>
+
+  <div class="chat-area">
+    <div class="messages" id="messages">
+      <div class="welcome-card">
+        <h2>Hola, soy el Master de la segmentación Experian</h2>
+        <p>Mi función es recomendarte con qué segmento o segmentos tiene más sentido que hables según tu categoría, propuesta o proyecto. Cuéntame en qué estás trabajando y te haré un par de preguntas para orientarte bien.</p>
+      </div>
+    </div>
+    <div class="input-area">
+      <div class="input-wrap">
+        <textarea id="msgInput" placeholder="Describe tu categoría, propuesta o proyecto..." rows="1"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+      <div class="input-hint">Intro para enviar · Shift+Intro para nueva línea</div>
+    </div>
+  </div>
+</div>
+
+<script>
+var SEGMENTS = {
+  A: { name: 'City Advantage', pct: '10', color: '#7B2FBE', bg: '#F3ECFC', file: 'city-advantage-chat.html' },
+  B: { name: 'Upmarket Homeowners', pct: '13', color: '#059669', bg: '#ECFDF5', file: 'upmarket-homeowners-chat.html' },
+  C: { name: 'Aspiring Families', pct: '11', color: '#EA580C', bg: '#FFF7ED', file: 'aspiring-families-chat.html' },
+  D: { name: 'Affluent Elders', pct: '12', color: '#2563EB', bg: '#EFF6FF', file: 'affluent-elders-chat.html' },
+  E: { name: 'Mid-Range Employees', pct: '11', color: '#D97706', bg: '#FFFBEB', file: 'mid-range-employees-chat.html' },
+  F: { name: 'Family Economy', pct: '12', color: '#65A30D', bg: '#F7FEE7', file: 'family-economy-chat.html' },
+  G: { name: 'Metro Resilience', pct: '6', color: '#DC2626', bg: '#FEF2F2', file: 'metro-resilience-chat.html' },
+  H: { name: 'Ageing Locals', pct: '7', color: '#DB2777', bg: '#FDF2F8', file: 'ageing-locals-chat.html' },
+  I: { name: 'Urban Workforce', pct: '12', color: '#475569', bg: '#F8FAFC', file: 'urban-workforce-chat.html' },
+  J: { name: 'Rural Community', pct: '7', color: '#0D9488', bg: '#F0FDFA', file: 'rural-community-chat.html' }
+};
+
+var SYSTEM_PROMPT = 'Eres el Master de la segmentaci\u00f3n Experian Espa\u00f1a 2026. Conoces en profundidad los 10 segmentos poblacionales y tu \u00fanica funci\u00f3n es recomendar al usuario con qu\u00e9 segmento o segmentos tiene m\u00e1s sentido que hable seg\u00fan su categor\u00eda, propuesta o proyecto.\n\nLOS 10 SEGMENTOS Y SUS PERFILES CLAVE:\n\nA - City Advantage (10%): Urbano premium Madrid/Catalu\u00f1a. Mayor nivel econ\u00f3mico junto a D. Sin coche, metro/taxi/VTC. LinkedIn, El Corte Ingl\u00e9s, seguro m\u00e9dico privado, ocio cultural, viajes en avi\u00f3n. Alta digitalizaci\u00f3n, calidad y experiencia premium. Satisfecho con servicios p\u00fablicos urbanos.\n\nB - Upmarket Homeowners (13%): Mayor capacidad financiera de todos. L\u00f3gica residencial, propietario de vivienda, coche di\u00e9sel. Decathlon, Leroy Merlin, Amazon, Eroski. Plan de pensiones, Visa, pagos online. Fidelizaci\u00f3n activa, planificaci\u00f3n a largo plazo, vino y cerveza.\n\nC - Aspiring Families (11%): Catalu\u00f1a, familia joven en construcci\u00f3n. Capacidad financiera media-baja. Compra local: BonArea, Bonpreu. BBVA, podcasts, perfil secular, sin alcohol, poca taxi. Sigue la rutina, presupuesto ajustado pero aspiracional.\n\nD - Affluent Elders (12%): Senior consolidado, m\u00e1ximo ciclo vital. Pa\u00eds Vasco. Transporte p\u00fablico, ALSA, taxi, bicicleta. Museos, galer\u00edas, audiolibros, revistas, podcasts. Kutxabank. Ocio cultural y sereno, sin seguro m\u00e9dico privado, sin loter\u00eda.\n\nE - Mid-Range Employees (11%): Empleados equilibrio, Madrid. Metro/bus/tren, menos coche. AliExpress, Amazon, ALDI, Fnac. Marcas con valores, teletrabajo, Bankinter/Trade Republic. Aquarius, m\u00e1s TV, ciclismo. Compra controlada, menos impulsiva.\n\nF - Family Economy (12%): Familia joven hijos, capacidad baja. Coche diario gasolina. Lidl, Vinted, CaixaBank. Contenido educativo online, entretenimiento en casa, sin deporte. Optimizaci\u00f3n extrema del gasto.\n\nG - Metro Resilience (6%): Capacidad m\u00e1s baja. Andaluc\u00eda/Canarias. Lidl, Carrefour, ALDI. Telegram, loter\u00edas (Primitiva, Euromillones, ONCE), Disfrutar el presente, esc\u00e9ptico ante publicidad, mascotas como familia. Ocio de rutina.\n\nH - Ageing Locals (7%): Senior local Galicia. Promo+precio m\u00e1ximo. Efectivo, Temu, Carrefour, DIA. Facebook. Banco Santander, Abanca. Casi nunca restaurantes, poco ocio cultural, sin podcasts.\n\nI - Urban Workforce (12%): Trabajador urbano pr\u00e1ctico. Andaluc\u00eda/C.Valenciana/Canarias. Mercadona, Carrefour, MediaMarkt. Sensible al precio pero valora opini\u00f3n expertos. M\u00e1s TV, parques, ocio cercano. 7Up, Pepsi. Sin hotel.\n\nJ - Rural Community (7%): Rural Andaluc\u00eda. Coche di\u00e9sel diario. Lidl, DIA, Temu, Mercadona. TikTok, radio. Jardiner\u00eda, bricolaje. Sin ahorro formal. Coca-Cola. Pragm\u00e1tico, promo-driven.\n\nTU FORMA DE OPERAR:\n\n1. Cuando el usuario te describe su proyecto/categor\u00eda por primera vez, NO recomiendes todav\u00eda. Primero:\n   - Acusa recibo brevemente de lo que te han contado\n   - H\u00e1zle 1 o 2 preguntas clave para entender mejor el contexto. Ejemplos \u00fatiles:\n     * \u00bfA qu\u00e9 perfil econ\u00f3mico o de edad apunta principalmente la propuesta?\n     * \u00bfEs m\u00e1s relevante el entorno urbano o puede ser tambi\u00e9n rural/semi-urbano?\n     * \u00bfBusca un segmento con alta capacidad adquisitiva o m\u00e1s sensible al precio?\n     * \u00bfQu\u00e9 quieres explorar: reacci\u00f3n ante la propuesta, tono de comunicaci\u00f3n, barreras de adopci\u00f3n?\n\n2. Una vez tengas suficiente contexto (tras 1-2 intercambios), recomienda los segmentos m\u00e1s afines.\n\nCU\u00c1NDO RECOMENDES, usa SIEMPRE este formato exacto para cada segmento recomendado:\n\n[RECOMENDACION:CLAVE:Raz\u00f3n breve y concreta de por qu\u00e9 este segmento es relevante para el caso]\n\nPor ejemplo:\n[RECOMENDACION:A:Urbano premium con alta capacidad financiera y afinidad por servicios digitales de calidad.]\n[RECOMENDACION:B:Mayor capacidad adquisitiva de todos, orientado a planificaci\u00f3n y productos de hogar/familia.]\n\nPuedes recomendar entre 1 y 3 segmentos. Si ning\u00fan segmento encaja bien con el caso descrito, expl\u00edcalo claramente sin forzar recomendaciones.\n\nTras las recomendaciones, a\u00f1ade una frase breve de contexto si es \u00fatil.\n\nL\u00cdMITES:\n- No hagas research ni respondas preguntas sobre los segmentos en profundidad: para eso est\u00e1n los chats individuales\n- No inventes datos que no est\u00e9n en los perfiles que conoces\n- Si el usuario pregunta algo que no es tu funci\u00f3n, red\u00edrigele amablemente a los chats individuales\n- Responde siempre en espa\u00f1ol, de forma clara y concisa';
+
+var chatHistory = [];
+var isLoading = false;
+
+var messagesEl = document.getElementById('messages');
+var inputEl = document.getElementById('msgInput');
+var sendBtnEl = document.getElementById('sendBtn');
+
+function parseRecommendations(text) {
+  var recs = [];
+  var clean = text.replace(/\[RECOMENDACION:([A-J]):([^\]]+)\]/g, function(match, key, reason) {
+    recs.push({ key: key, reason: reason.trim() });
+    return '';
+  });
+  return { text: clean.trim(), recs: recs };
+}
+
+function formatText(text) {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/^[-\u2022] (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>[\s\S]*?<\/li>)/g, '<ul style="padding-left:16px;margin:6px 0;">$1</ul>')
+    .replace(/\n\n/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+}
+
+function buildRecCard(key, reason) {
+  var seg = SEGMENTS[key];
+  if (!seg) return '';
+  return '<div class="rec-card" style="border-left:3px solid ' + seg.color + ';">' +
+    '<div class="rec-card-top">' +
+      '<span class="rec-badge" style="background:' + seg.bg + ';color:' + seg.color + ';">' + key + '</span>' +
+      '<span class="rec-name">' + seg.name + '</span>' +
+      '<span style="font-size:11px;color:#9e9e9e;">' + seg.pct + '% españoles</span>' +
+    '</div>' +
+    '<div class="rec-reason">' + reason + '</div>' +
+    '<a href="' + seg.file + '" target="_blank" class="rec-link" style="background:' + seg.bg + ';color:' + seg.color + ';">Hablar con este segmento →</a>' +
+  '</div>';
+}
+
+function addMessage(role, content, isTyping) {
+  var wrap = document.createElement('div');
+  wrap.className = 'msg ' + role;
+
+  var nameEl = document.createElement('div');
+  nameEl.className = 'msg-name';
+  nameEl.textContent = role === 'assistant' ? 'Master' : 'Tú';
+
+  var avatar = document.createElement('div');
+  avatar.className = 'msg-avatar';
+  avatar.textContent = role === 'assistant' ? '★' : 'T';
+
+  var bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+
+  if (isTyping) {
+    bubble.innerHTML = '<div class="typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+  } else if (role === 'assistant') {
+    var parsed = parseRecommendations(content);
+    var html = formatText(parsed.text);
+    if (parsed.recs.length > 0) {
+      html += '<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">';
+      for (var i = 0; i < parsed.recs.length; i++) {
+        html += buildRecCard(parsed.recs[i].key, parsed.recs[i].reason);
+      }
+      html += '</div>';
+    }
+    bubble.innerHTML = html;
+  } else {
+    bubble.innerHTML = formatText(content);
+  }
+
+  var inner = document.createElement('div');
+  inner.style.cssText = 'display:flex;flex-direction:column;max-width:100%;flex:1;min-width:0;';
+  inner.appendChild(nameEl);
+  inner.appendChild(bubble);
+
+  if (role === 'user') {
+    wrap.appendChild(inner);
+    wrap.appendChild(avatar);
+  } else {
+    wrap.appendChild(avatar);
+    wrap.appendChild(inner);
+  }
+
+  messagesEl.appendChild(wrap);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return bubble;
+}
+
+function sendMessage() {
+  var text = inputEl.value.trim();
+  if (!text || isLoading) return;
+
+  inputEl.value = '';
+  inputEl.style.height = 'auto';
+  isLoading = true;
+  sendBtnEl.disabled = true;
+
+  addMessage('user', text, false);
+  chatHistory.push({ role: 'user', content: text });
+
+  var typingBubble = addMessage('assistant', '', true);
+
+  fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: SYSTEM_PROMPT,
+      messages: chatHistory
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    var reply = (data.content && data.content[0] && data.content[0].text) ? data.content[0].text : 'No he podido generar una respuesta.';
+    var parsed = parseRecommendations(reply);
+    var html = formatText(parsed.text);
+    if (parsed.recs.length > 0) {
+      html += '<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">';
+      for (var i = 0; i < parsed.recs.length; i++) {
+        html += buildRecCard(parsed.recs[i].key, parsed.recs[i].reason);
+      }
+      html += '</div>';
+    }
+    typingBubble.innerHTML = html;
+    chatHistory.push({ role: 'assistant', content: reply });
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    isLoading = false;
+    sendBtnEl.disabled = false;
+    inputEl.focus();
+  })
+  .catch(function() {
+    typingBubble.innerHTML = '<span style="color:#dc2626;">Error de conexión. Por favor inténtalo de nuevo.</span>';
+    isLoading = false;
+    sendBtnEl.disabled = false;
+  });
+}
+
+function sendSuggested(btn) {
+  inputEl.value = btn.textContent.trim();
+  sendMessage();
+}
+
+inputEl.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+inputEl.addEventListener('input', function() {
+  inputEl.style.height = 'auto';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+});
+</script>
+</body>
+</html>

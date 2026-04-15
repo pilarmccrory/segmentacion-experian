@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversa con los 10 segmentos · Accenture Song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --white: #ffffff;
+    --black: #000000;
+    --text: #1a1a1a;
+    --text-mid: #6b6b6b;
+    --text-light: #9e9e9e;
+    --border: #e2e0dc;
+    --border-dark: #c8c5c0;
+    --gradient: linear-gradient(135deg, #5C1A9B 0%, #A020F0 35%, #E040FB 65%, #00E5FF 100%);
+    --font-display: 'Barlow', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0 48px; height: 58px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.94); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .nav-logo { display: flex; align-items: center; font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--black); text-decoration: none; letter-spacing: -0.01em; }
+  .nav-logo .song { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-left: 5px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+  .nav-links a { font-size: 13px; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--black); }
+  .nav-pill { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mid); border: 1px solid var(--border); padding: 5px 14px; border-radius: 100px; }
+
+  /* SHARED */
+  .section-rule { max-width: 1280px; margin: 0 auto; padding: 0 48px; border-top: 1px solid var(--border); }
+  .section-wrap { max-width: 1280px; margin: 0 auto; padding: 80px 48px; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 36px; display: flex; align-items: center; gap: 10px; }
+  .section-label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--border-dark); }
+
+  /* HERO */
+  .hero { padding: 118px 48px 72px; max-width: 1280px; margin: 0 auto; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 20px; }
+  .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gradient); flex-shrink: 0; }
+  .badge-2026 { display: inline-flex; align-items: center; gap: 6px; background: var(--black); color: var(--white); font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; }
+  .badge-2026 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(46px, 6.8vw, 90px); line-height: 0.93; letter-spacing: -0.02em; color: var(--black); max-width: 960px; margin-bottom: 40px; }
+  .hero-title .g { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-desc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .hero-desc { font-size: 15px; line-height: 1.75; color: var(--text-mid); }
+  .hero-desc strong { color: var(--text); font-weight: 500; }
+
+  /* STATS as bullet list */
+  .hero-stats-list { list-style: none; display: flex; flex-direction: column; gap: 10px; border-left: 2px solid; border-image: var(--gradient) 1; padding-left: 24px; }
+  .hero-stats-list li { font-size: 15px; color: var(--text-mid); line-height: 1.4; }
+  .hero-stats-list li strong { font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--black); margin-right: 6px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* SEGMENTS */
+  .seg-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 44px; gap: 40px; }
+  .seg-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(28px, 3.5vw, 46px); line-height: 1; letter-spacing: -0.02em; color: var(--black); max-width: 700px; }
+  .seg-note { font-size: 13px; color: var(--text-light); max-width: 220px; text-align: right; line-height: 1.6; flex-shrink: 0; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+
+  .seg-card { position: relative; overflow: hidden; border-radius: 4px; padding: 24px 20px 20px; display: flex; flex-direction: column; min-height: 300px; text-decoration: none; border: 1px solid var(--border); background: var(--white); transition: transform 0.28s cubic-bezier(0.16,1,0.3,1), box-shadow 0.28s cubic-bezier(0.16,1,0.3,1); opacity: 1; transform: none; }
+  .seg-card.animate-ready { opacity: 0; transform: translateY(16px); }
+  .seg-card.visible { animation: cardIn 0.45s cubic-bezier(0.16,1,0.3,1) forwards; }
+  @keyframes cardIn { to { opacity:1; transform:translateY(0); } }
+  .seg-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .seg-card:hover .card-cta { opacity: 1; transform: translateY(0); }
+  .seg-card:hover .bg-letter { transform: scale(1.07) translate(-4px,4px); }
+
+  .color-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .bg-letter { position: absolute; bottom: -14px; right: -4px; font-family: var(--font-display); font-weight: 900; font-size: 108px; line-height: 1; pointer-events: none; opacity: 0.055; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); }
+
+  .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .c-badge { font-family: var(--font-display); font-weight: 900; font-size: 12px; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 3px; }
+  .c-pct { font-family: var(--font-display); font-weight: 900; font-size: 19px; line-height: 1; text-align: right; }
+  .c-pct-lbl { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-light); margin-top: 1px; text-align: right; }
+
+  .c-name { font-family: var(--font-display); font-weight: 800; font-size: 16px; line-height: 1.15; color: var(--black); margin-bottom: 6px; position: relative; z-index: 1; }
+  .c-desc { font-size: 12px; line-height: 1.55; color: var(--text-mid); flex: 1; position: relative; z-index: 1; margin-bottom: 10px; }
+  .c-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; position: relative; z-index: 1; }
+  .c-tag { font-size: 11px; padding: 3px 8px; border-radius: 3px; font-weight: 500; line-height: 1.4; }
+  .card-cta { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 9px 13px; border-radius: 3px; text-decoration: none; opacity: 0.55; transform: translateY(4px); transition: opacity 0.2s, transform 0.28s cubic-bezier(0.16,1,0.3,1); white-space: nowrap; font-family: var(--font-display); letter-spacing: 0.02em; }
+  .cta-a { transition: transform 0.2s; display: inline-block; }
+  .card-cta:hover .cta-a { transform: translateX(3px); }
+
+  /* EJES */
+  .ejes-wrap { max-width: 1280px; margin: 0 auto; padding: 80px 48px; }
+  .ejes-hd { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; gap: 40px; }
+  .ejes-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(24px,3vw,36px); line-height: 1; letter-spacing: -0.02em; color: var(--black); }
+  .ejes-sub { font-size: 13px; color: var(--text-light); max-width: 220px; text-align: right; line-height: 1.6; }
+  .ejes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .eje-card { border: 1px solid var(--border); border-radius: 4px; padding: 26px 24px; background: var(--white); position: relative; overflow: hidden; }
+  .eje-accent { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .eje-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+  .eje-name { font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--black); margin-bottom: 6px; }
+  .eje-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; margin-bottom: 18px; }
+  .eje-bars { display: flex; gap: 3px; align-items: flex-end; height: 40px; margin-bottom: 10px; }
+  .eje-bar { flex: 1; border-radius: 2px 2px 0 0; min-width: 0; }
+  .eje-range { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-light); border-top: 1px solid var(--border); padding-top: 8px; }
+
+  /* DATOS */
+  .datos-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(28px,4vw,52px); line-height: 0.96; letter-spacing: -0.02em; }
+  .datos-title .muted { color: var(--text-light); }
+  .datos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 40px; }
+  .dato-item { background: var(--white); padding: 26px 24px; }
+  .dato-num { font-family: var(--font-display); font-weight: 900; font-size: 34px; line-height: 1; margin-bottom: 4px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .dato-title-t { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .dato-desc { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+  /* PARA QUÉ */
+  .paraque-wrap { background: var(--black); padding: 80px 0; }
+  .paraque-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 60px; align-items: start; }
+  .paraque-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(30px,3.5vw,48px); line-height: 1; letter-spacing: -0.02em; color: var(--white); margin-bottom: 24px; }
+  .paraque-sub { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.45); }
+  .paraque-col { border-left: 1px solid rgba(255,255,255,0.1); padding-left: 36px; }
+  .paraque-col-title { font-family: var(--font-display); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.7); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .paraque-col-title strong { color: var(--white); font-weight: 900; }
+  .paraque-icon-si { width: 32px; height: 32px; border-radius: 50%; background: #22c55e; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; box-shadow: 0 0 16px rgba(34,197,94,0.4); }
+  .paraque-icon-no { width: 32px; height: 32px; border-radius: 50%; background: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; box-shadow: 0 0 16px rgba(239,68,68,0.4); }
+  .paraque-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .paraque-list li { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.6); padding-left: 16px; position: relative; }
+  .paraque-list li::before { content: '·'; position: absolute; left: 0; color: rgba(255,255,255,0.25); }
+  .paraque-list.si li::before { color: rgba(34,197,94,0.6); }
+  .paraque-list.no li::before { color: rgba(239,68,68,0.5); }
+
+  /* CTA */
+  .cta-wrap { max-width: 1280px; margin: 0 auto 80px; padding: 80px 48px 0; }
+  .cta-inner { background: var(--black); border-radius: 4px; padding: 56px 52px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px; }
+  .cta-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(24px,3vw,36px); line-height: 1.02; letter-spacing: -0.02em; color: var(--white); margin-bottom: 10px; }
+  .cta-title span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .cta-sub { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--gradient); color: var(--white); font-family: var(--font-display); font-weight: 700; font-size: 14px; padding: 15px 26px; border-radius: 3px; text-decoration: none; white-space: nowrap; transition: opacity 0.2s, transform 0.2s; }
+  .cta-btn:hover { opacity: 0.88; transform: translateX(2px); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 28px 48px; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+  .footer-left p { font-size: 12px; color: var(--text-light); line-height: 1.6; }
+  .footer-left a { color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+  .footer-left a:hover { color: var(--black); }
+  .footer-center { display: flex; justify-content: center; }
+  .ft-logo { font-family: var(--font-display); font-weight: 900; font-size: 14px; color: var(--black); display: flex; align-items: center; }
+  .ft-logo .song { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-left: 4px; }
+  .footer-right { text-align: right; font-size: 12px; color: var(--text-light); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) { .cards-grid { grid-template-columns: repeat(3,1fr); } .paraque-inner { grid-template-columns: 1fr; gap: 40px; } .paraque-col { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding-left: 0; padding-top: 32px; } }
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; } .nav-links { display: none; }
+    .hero, .section-wrap, .ejes-wrap, .cta-wrap { padding-left: 20px; padding-right: 20px; }
+    .paraque-inner { padding: 0 20px; } .section-rule { padding: 0 20px; }
+    .hero { padding-top: 86px; } .hero-desc-row { grid-template-columns: 1fr; gap: 16px; }
+    .cards-grid { grid-template-columns: repeat(2,1fr); } .ejes-grid { grid-template-columns: 1fr; }
+    .seg-header, .ejes-hd { flex-direction: column; align-items: flex-start; }
+    .seg-note, .ejes-sub { text-align: left; max-width: none; }
+    .datos-grid { grid-template-columns: 1fr 1fr; }
+    .cta-inner { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; }
+    footer { grid-template-columns: 1fr; gap: 12px; padding: 20px; }
+    .footer-center, .footer-right { text-align: left; justify-content: flex-start; }
+  }
+  @media (max-width: 480px) { .cards-grid { grid-template-columns: 1fr; } .datos-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Accenture<span class="song">Song</span></a>
+  <ul class="nav-links">
+    <li><a href="#segmentos">Segmentos</a></li>
+    <li><a href="#ejes">Ejes</a></li>
+    <li><a href="#datos">Metodología</a></li>
+    <li><a href="#paraque">Para qué</a></li>
+    <li><span class="nav-pill">Experian 2026</span></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="padding-top:58px;">
+<div class="hero">
+  <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Segmentación Experian · YouGov · España</div>
+  <div class="badge-2026">Datos actualizados <span>2026</span></div>
+  <h1 class="hero-title">
+    Conversa con los<br>
+    <span class="g">10 segmentos</span><br>
+    de la población<br>española
+  </h1>
+  <div class="hero-desc-row">
+    <p class="hero-desc">La segmentación Experian agrupa a la población española en <strong>10 perfiles diferenciados</strong> a partir de variables sociodemográficas, económicas, geográficas y de estilo de vida, extraídas de YouGov con más de 34.000 entrevistas anuales.</p>
+    <p class="hero-desc">Cada segmento alimenta una <strong>persona sintética conversacional</strong>: habla directamente con ella para entender motivaciones, barreras y comportamientos de compra con datos reales.</p>
+  </div>
+  <ul class="hero-stats-list">
+    <li><strong>10</strong> segmentos poblacionales que cubren el 100% de la población adulta española</li>
+    <li><strong>990</strong> variables por segmento estructuradas en 6 macrodimensiones</li>
+    <li><strong>34K</strong> entrevistas anuales realizadas por YouGov en España</li>
+  </ul>
+</div>
+</div>
+
+<div class="section-rule"></div>
+
+<!-- SEGMENTOS -->
+<section class="section-wrap" id="segmentos">
+  <!-- MASTER BANNER -->
+  <div style="background:var(--black);border-radius:4px;padding:24px 28px;margin-bottom:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+    <div>
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:6px;">¿No sabes por dónde empezar?</div>
+      <div style="font-family:var(--font-display);font-weight:900;font-size:20px;color:white;line-height:1.1;margin-bottom:6px;">Pregunta al Master</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.5;">Cuéntale tu proyecto o categoría y te recomendará con qué segmento o segmentos hablar primero.</div>
+    </div>
+    <a href="master-chat.html" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--gradient);color:white;font-family:var(--font-display);font-weight:700;font-size:13px;padding:12px 20px;border-radius:3px;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:opacity 0.2s;">Ir al Master →</a>
+  </div>
+
+  <div class="seg-header">
+    <div>
+      <div class="section-label">Los 10 segmentos</div>
+      <h2 class="seg-title">Resumen de los 10 segmentos con sus características y temas que los diferencian</h2>
+    </div>
+    <p class="seg-note">Haz clic en cualquier tarjeta para acceder a la persona sintética de ese segmento y conversar con ella.</p>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid">
+
+    <!-- A City Advantage -->
+    <a href="city-advantage-chat.html" target="_blank" class="seg-card" data-delay="0">
+      <div class="color-bar" style="background:linear-gradient(90deg,#7B2FBE,#A020F0)"></div>
+      <div class="bg-letter" style="color:#7B2FBE;">A</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#F3ECFC;color:#7B2FBE;">10% de los españoles</span>
+        <div><div class="c-pct" style="color:#7B2FBE;"></div></div>
+      </div>
+      <div class="c-name">City Advantage</div>
+      <div class="c-desc">2º mayor capacidad financiera. Urbano premium en Madrid/Cataluña, movilidad multimodal sin coche propio, ocio cultural y retail aspiracional.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#F3ECFC;color:#7B2FBE;">Taxi · VTC</span>
+        <span class="c-tag" style="background:#F3ECFC;color:#7B2FBE;">El Corte Inglés</span>
+        <span class="c-tag" style="background:#F3ECFC;color:#7B2FBE;">LinkedIn</span>
+        <span class="c-tag" style="background:#F3ECFC;color:#7B2FBE;">Seguro médico privado</span>
+        <span class="c-tag" style="background:#F3ECFC;color:#7B2FBE;">Ocio cultural</span>
+        <span class="c-tag" style="background:#F3ECFC;color:#7B2FBE;">Sin coche</span>
+      </div>
+      <span class="card-cta" style="background:#F3ECFC;color:#7B2FBE;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+    <!-- B Upmarket Homeowners -->
+    <a href="upmarket-homeowners-chat.html" target="_blank" class="seg-card" data-delay="1">
+      <div class="color-bar" style="background:linear-gradient(90deg,#059669,#10b981)"></div>
+      <div class="bg-letter" style="color:#059669;">B</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#ECFDF5;color:#059669;">13% de los españoles</span>
+      </div>
+      <div class="c-name">Upmarket Homeowners</div>
+      <div class="c-desc">Mayor capacidad financiera de todos. Hogares consolidados con lógica residencial, retail de hogar/deporte, fidelización activa y planificación a largo plazo.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#ECFDF5;color:#059669;">Decathlon · Leroy Merlin</span>
+        <span class="c-tag" style="background:#ECFDF5;color:#059669;">Amazon</span>
+        <span class="c-tag" style="background:#ECFDF5;color:#059669;">Plan de pensiones</span>
+        <span class="c-tag" style="background:#ECFDF5;color:#059669;">Visa</span>
+        <span class="c-tag" style="background:#ECFDF5;color:#059669;">Coche diésel</span>
+        <span class="c-tag" style="background:#ECFDF5;color:#059669;">Fidelización</span>
+      </div>
+      <span class="card-cta" style="background:#ECFDF5;color:#059669;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+    <!-- C Aspiring Families -->
+    <a href="aspiring-families-chat.html" target="_blank" class="seg-card" data-delay="2">
+      <div class="color-bar" style="background:linear-gradient(90deg,#EA580C,#f97316)"></div>
+      <div class="bg-letter" style="color:#EA580C;">C</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#FFF7ED;color:#EA580C;">11% de los españoles</span>
+      </div>
+      <div class="c-name">Aspiring Families</div>
+      <div class="c-desc">Capacidad financiera media-baja, ciclo vital joven. Familias en construcción muy ancladas en Cataluña, compra local y práctica, perfil secular y medios a la carta.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#FFF7ED;color:#EA580C;">BonArea · Bonpreu</span>
+        <span class="c-tag" style="background:#FFF7ED;color:#EA580C;">Podcasts</span>
+        <span class="c-tag" style="background:#FFF7ED;color:#EA580C;">BBVA</span>
+        <span class="c-tag" style="background:#FFF7ED;color:#EA580C;">Sin alcohol</span>
+        <span class="c-tag" style="background:#FFF7ED;color:#EA580C;">Perfil secular</span>
+        <span class="c-tag" style="background:#FFF7ED;color:#EA580C;">Poco taxi</span>
+      </div>
+      <span class="card-cta" style="background:#FFF7ED;color:#EA580C;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+    <!-- D Affluent Elders -->
+    <a href="affluent-elders-chat.html" target="_blank" class="seg-card" data-delay="3">
+      <div class="color-bar" style="background:linear-gradient(90deg,#2563EB,#3b82f6)"></div>
+      <div class="bg-letter" style="color:#2563EB;">D</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#EFF6FF;color:#2563EB;">12% de los españoles</span>
+      </div>
+      <div class="c-name">Affluent Elders</div>
+      <div class="c-desc">Senior más consolidado — máximo ciclo vital y alta capacidad financiera. País Vasco, vida serena y cultural, contenidos de profundidad, menor inclinación al juego.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#EFF6FF;color:#2563EB;">País Vasco</span>
+        <span class="c-tag" style="background:#EFF6FF;color:#2563EB;">Audiolibros · Revistas</span>
+        <span class="c-tag" style="background:#EFF6FF;color:#2563EB;">Museos · Galerías</span>
+        <span class="c-tag" style="background:#EFF6FF;color:#2563EB;">ALSA · Taxi</span>
+        <span class="c-tag" style="background:#EFF6FF;color:#2563EB;">Kutxabank</span>
+        <span class="c-tag" style="background:#EFF6FF;color:#2563EB;">Sin seguro médico privado</span>
+      </div>
+      <span class="card-cta" style="background:#EFF6FF;color:#2563EB;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+    <!-- E Mid-Range Employees -->
+    <a href="mid-range-employees-chat.html" target="_blank" class="seg-card" data-delay="4">
+      <div class="color-bar" style="background:linear-gradient(90deg,#D97706,#f59e0b)"></div>
+      <div class="bg-letter" style="color:#D97706;">E</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#FFFBEB;color:#D97706;">11% de los españoles</span>
+      </div>
+      <div class="c-name">Mid-Range Employees</div>
+      <div class="c-desc">Capacidad financiera media, muy urbano. Empleados de equilibrio en Madrid, transporte público intensivo, marcas con valores y apertura al teletrabajo.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#FFFBEB;color:#D97706;">Metro · Bus · Tren</span>
+        <span class="c-tag" style="background:#FFFBEB;color:#D97706;">Marcas con valores</span>
+        <span class="c-tag" style="background:#FFFBEB;color:#D97706;">AliExpress · Amazon</span>
+        <span class="c-tag" style="background:#FFFBEB;color:#D97706;">Teletrabajo</span>
+        <span class="c-tag" style="background:#FFFBEB;color:#D97706;">Bankinter · Trade Republic</span>
+        <span class="c-tag" style="background:#FFFBEB;color:#D97706;">Aquarius</span>
+      </div>
+      <span class="card-cta" style="background:#FFFBEB;color:#D97706;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+    <!-- F Family Economy -->
+    <a href="family-economy-chat.html" target="_blank" class="seg-card" data-delay="5">
+      <div class="color-bar" style="background:linear-gradient(90deg,#65A30D,#84cc16)"></div>
+      <div class="bg-letter" style="color:#65A30D;">F</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#F7FEE7;color:#65A30D;">12% de los españoles</span>
+      </div>
+      <div class="c-name">Family Economy</div>
+      <div class="c-desc">Capacidad financiera baja, ciclo vital joven con hijos. Optimización extrema del gasto: coche diario, cadenas low-cost, segunda mano y contenido educativo online.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#F7FEE7;color:#65A30D;">Coche diario (gasolina)</span>
+        <span class="c-tag" style="background:#F7FEE7;color:#65A30D;">Lidl · Vinted</span>
+        <span class="c-tag" style="background:#F7FEE7;color:#65A30D;">CaixaBank</span>
+        <span class="c-tag" style="background:#F7FEE7;color:#65A30D;">Contenido educativo online</span>
+        <span class="c-tag" style="background:#F7FEE7;color:#65A30D;">Sin deporte declarado</span>
+        <span class="c-tag" style="background:#F7FEE7;color:#65A30D;">Entretenimiento en casa</span>
+      </div>
+      <span class="card-cta" style="background:#F7FEE7;color:#65A30D;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+    <!-- G Metro Resilience -->
+    <a href="metro-resilience-chat.html" target="_blank" class="seg-card" data-delay="6">
+      <div class="color-bar" style="background:linear-gradient(90deg,#DC2626,#ef4444)"></div>
+      <div class="bg-letter" style="color:#DC2626;">G</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#FEF2F2;color:#DC2626;">6% de los españoles</span>
+      </div>
+      <div class="c-name">Metro Resilience</div>
+      <div class="c-desc">Capacidad financiera más baja de todos. Andalucía/Canarias, supermercados value, foco en el día a día, juego/loterías habitual y actitud escéptica ante la publicidad.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#FEF2F2;color:#DC2626;">Lidl · Carrefour</span>
+        <span class="c-tag" style="background:#FEF2F2;color:#DC2626;">Telegram</span>
+        <span class="c-tag" style="background:#FEF2F2;color:#DC2626;">Primitiva · Euromillones</span>
+        <span class="c-tag" style="background:#FEF2F2;color:#DC2626;">Disfrutar el presente</span>
+        <span class="c-tag" style="background:#FEF2F2;color:#DC2626;">Escéptico ante publicidad</span>
+        <span class="c-tag" style="background:#FEF2F2;color:#DC2626;">Mascotas como familia</span>
+      </div>
+      <span class="card-cta" style="background:#FEF2F2;color:#DC2626;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+    <!-- H Ageing Locals -->
+    <a href="ageing-locals-chat.html" target="_blank" class="seg-card" data-delay="7">
+      <div class="color-bar" style="background:linear-gradient(90deg,#DB2777,#ec4899)"></div>
+      <div class="bg-letter" style="color:#DB2777;">H</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#FDF2F8;color:#DB2777;">7% de los españoles</span>
+      </div>
+      <div class="c-name">Ageing Locals</div>
+      <div class="c-desc">Senior local con máxima orientación a precio. Galicia, mentalidad promo+precio muy marcada, efectivo como forma de pago habitual, poco ocio fuera de casa.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#FDF2F8;color:#DB2777;">Efectivo</span>
+        <span class="c-tag" style="background:#FDF2F8;color:#DB2777;">Temu · Carrefour · DIA</span>
+        <span class="c-tag" style="background:#FDF2F8;color:#DB2777;">Facebook</span>
+        <span class="c-tag" style="background:#FDF2F8;color:#DB2777;">Promo + precio</span>
+        <span class="c-tag" style="background:#FDF2F8;color:#DB2777;">Casi nunca restaurantes</span>
+        <span class="c-tag" style="background:#FDF2F8;color:#DB2777;">Banco Santander · Abanca</span>
+      </div>
+      <span class="card-cta" style="background:#FDF2F8;color:#DB2777;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+    <!-- I Urban Workforce -->
+    <a href="urban-workforce-chat.html" target="_blank" class="seg-card" data-delay="8">
+      <div class="color-bar" style="background:linear-gradient(90deg,#475569,#64748b)"></div>
+      <div class="bg-letter" style="color:#475569;">I</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#F8FAFC;color:#475569;">12% de los españoles</span>
+      </div>
+      <div class="c-name">Urban Workforce</div>
+      <div class="c-desc">Capacidad financiera baja-media, muy urbano y práctico. Andalucía/C. Valenciana/Canarias, sensible al precio pero apoyado en expertos, ocio cercano.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#F8FAFC;color:#475569;">Mercadona · Carrefour</span>
+        <span class="c-tag" style="background:#F8FAFC;color:#475569;">MediaMarkt</span>
+        <span class="c-tag" style="background:#F8FAFC;color:#475569;">Sensible al precio</span>
+        <span class="c-tag" style="background:#F8FAFC;color:#475569;">Más TV</span>
+        <span class="c-tag" style="background:#F8FAFC;color:#475569;">Parques · Ocio cercano</span>
+        <span class="c-tag" style="background:#F8FAFC;color:#475569;">7Up · Pepsi</span>
+      </div>
+      <span class="card-cta" style="background:#F8FAFC;color:#475569;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+    <!-- J Rural Community -->
+    <a href="rural-community-chat.html" target="_blank" class="seg-card" data-delay="9">
+      <div class="color-bar" style="background:linear-gradient(90deg,#0D9488,#14b8a6)"></div>
+      <div class="bg-letter" style="color:#0D9488;">J</div>
+      <div class="card-top">
+        <span class="c-badge" style="background:#F0FDFA;color:#0D9488;">7% de los españoles</span>
+      </div>
+      <div class="c-name">Rural Community</div>
+      <div class="c-desc">Menor dinamismo digital y urbanidad de todos. Andalucía rural, coche diésel diario, sin ahorro/inversión formal, ocio doméstico con TikTok como excepción digital.</div>
+      <div class="c-tags">
+        <span class="c-tag" style="background:#F0FDFA;color:#0D9488;">Coche diésel diario</span>
+        <span class="c-tag" style="background:#F0FDFA;color:#0D9488;">Lidl · DIA · Temu</span>
+        <span class="c-tag" style="background:#F0FDFA;color:#0D9488;">TikTok · Radio</span>
+        <span class="c-tag" style="background:#F0FDFA;color:#0D9488;">Jardinería · Bricolaje</span>
+        <span class="c-tag" style="background:#F0FDFA;color:#0D9488;">Sin ahorro formal</span>
+        <span class="c-tag" style="background:#F0FDFA;color:#0D9488;">Coca-Cola</span>
+      </div>
+      <span class="card-cta" style="background:#F0FDFA;color:#0D9488;">Hablar con este segmento <span class="cta-a">→</span></span>
+    </a>
+
+  </div>
+</section>
+
+<div class="section-rule"></div>
+
+<!-- EJES -->
+<section class="ejes-wrap" id="ejes">
+  <div class="ejes-hd">
+    <div>
+      <div class="section-label">Marco de posicionamiento</div>
+      <h2 class="ejes-title">3 ejes que explican<br>la diferencia entre segmentos</h2>
+    </div>
+    <p class="ejes-sub">Cada segmento ocupa una posición única en estos tres ejes, que condicionan su lógica de consumo.</p>
+  </div>
+
+  <!-- CHART AREA -->
+  <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:4px;overflow:hidden;">
+
+    <!-- Y axis -->
+    <div style="display:flex;flex-direction:column;justify-content:space-between;padding:16px 10px 48px 16px;flex-shrink:0;">
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">10</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">9</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">8</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">7</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">6</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">5</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">4</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">3</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">2</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">1</span>
+      <span style="font-size:11px;color:var(--text-light);line-height:1;">0</span>
+    </div>
+
+    <!-- Chart + legend wrapper -->
+    <div style="flex:1;min-width:0;display:flex;gap:24px;">
+
+      <!-- Bars + labels -->
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+
+        <!-- Grid + bars -->
+        <div style="flex:1;position:relative;padding:16px 0 0;">
+          <!-- Grid lines -->
+          <div style="position:absolute;inset:16px 0 0 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;">
+            <div style="border-top:1px solid #f0eeea;width:100%;"></div>
+            <div style="border-top:1px solid #f0eeea;width:100%;"></div>
+            <div style="border-top:1px solid #f0eeea;width:100%;"></div>
+            <div style="border-top:1px solid #f0eeea;width:100%;"></div>
+            <div style="border-top:1px solid #f0eeea;width:100%;"></div>
+            <div style="border-top:1px solid #f0eeea;width:100%;"></div>
+            <div style="border-top:1px solid #f0eeea;width:100%;"></div>
+            <div style="border-top:1px solid #f0eeea;width:100%;"></div>
+            <div style="border-top:1px solid #f0eeea;width:100%;"></div>
+            <div style="border-top:1px solid var(--border);width:100%;"></div>
+          </div>
+
+          <!-- Three groups of bars -->
+          <div style="position:relative;z-index:1;display:flex;align-items:flex-end;height:220px;gap:20px;padding:0 12px;">
+
+            <!-- GROUP 1: Eje Económico — A=9,B=10,C=4,D=8,E=5,F=2,G=1,H=4,I=3,J=6 -->
+            <div style="flex:1;display:flex;align-items:flex-end;gap:2px;min-width:0;">
+              <div style="flex:1;background:#7B2FBE;height:calc(220px * 9/10);border-radius:2px 2px 0 0;" title="A · Económico: 9"></div>
+              <div style="flex:1;background:#059669;height:calc(220px * 10/10);border-radius:2px 2px 0 0;" title="B · Económico: 10"></div>
+              <div style="flex:1;background:#EA580C;height:calc(220px * 4/10);border-radius:2px 2px 0 0;" title="C · Económico: 4"></div>
+              <div style="flex:1;background:#2563EB;height:calc(220px * 8/10);border-radius:2px 2px 0 0;" title="D · Económico: 8"></div>
+              <div style="flex:1;background:#D97706;height:calc(220px * 5/10);border-radius:2px 2px 0 0;" title="E · Económico: 5"></div>
+              <div style="flex:1;background:#65A30D;height:calc(220px * 2/10);border-radius:2px 2px 0 0;" title="F · Económico: 2"></div>
+              <div style="flex:1;background:#DC2626;height:calc(220px * 1/10);border-radius:2px 2px 0 0;" title="G · Económico: 1"></div>
+              <div style="flex:1;background:#DB2777;height:calc(220px * 4/10);border-radius:2px 2px 0 0;" title="H · Económico: 4"></div>
+              <div style="flex:1;background:#475569;height:calc(220px * 3/10);border-radius:2px 2px 0 0;" title="I · Económico: 3"></div>
+              <div style="flex:1;background:#0D9488;height:calc(220px * 6/10);border-radius:2px 2px 0 0;" title="J · Económico: 6"></div>
+            </div>
+
+            <!-- GROUP 2: Eje Territorial — A=10,B=7,C=6,D=6,E=6,F=6,G=4,H=4,I=9,J=1 -->
+            <div style="flex:1;display:flex;align-items:flex-end;gap:2px;min-width:0;">
+              <div style="flex:1;background:#7B2FBE;height:calc(220px * 10/10);border-radius:2px 2px 0 0;" title="A · Territorial: 10"></div>
+              <div style="flex:1;background:#059669;height:calc(220px * 7/10);border-radius:2px 2px 0 0;" title="B · Territorial: 7"></div>
+              <div style="flex:1;background:#EA580C;height:calc(220px * 6/10);border-radius:2px 2px 0 0;" title="C · Territorial: 6"></div>
+              <div style="flex:1;background:#2563EB;height:calc(220px * 6/10);border-radius:2px 2px 0 0;" title="D · Territorial: 6"></div>
+              <div style="flex:1;background:#D97706;height:calc(220px * 6/10);border-radius:2px 2px 0 0;" title="E · Territorial: 6"></div>
+              <div style="flex:1;background:#65A30D;height:calc(220px * 6/10);border-radius:2px 2px 0 0;" title="F · Territorial: 6"></div>
+              <div style="flex:1;background:#DC2626;height:calc(220px * 4/10);border-radius:2px 2px 0 0;" title="G · Territorial: 4"></div>
+              <div style="flex:1;background:#DB2777;height:calc(220px * 4/10);border-radius:2px 2px 0 0;" title="H · Territorial: 4"></div>
+              <div style="flex:1;background:#475569;height:calc(220px * 9/10);border-radius:2px 2px 0 0;" title="I · Territorial: 9"></div>
+              <div style="flex:1;background:#0D9488;height:calc(220px * 1/10);border-radius:2px 2px 0 0;" title="J · Territorial: 1"></div>
+            </div>
+
+            <!-- GROUP 3: Eje Ciclo Vital — A=4,B=7,C=4,D=10,E=4,F=2,G=2,H=9,I=4,J=7 -->
+            <div style="flex:1;display:flex;align-items:flex-end;gap:2px;min-width:0;">
+              <div style="flex:1;background:#7B2FBE;height:calc(220px * 4/10);border-radius:2px 2px 0 0;" title="A · Ciclo Vital: 4"></div>
+              <div style="flex:1;background:#059669;height:calc(220px * 7/10);border-radius:2px 2px 0 0;" title="B · Ciclo Vital: 7"></div>
+              <div style="flex:1;background:#EA580C;height:calc(220px * 4/10);border-radius:2px 2px 0 0;" title="C · Ciclo Vital: 4"></div>
+              <div style="flex:1;background:#2563EB;height:calc(220px * 10/10);border-radius:2px 2px 0 0;" title="D · Ciclo Vital: 10"></div>
+              <div style="flex:1;background:#D97706;height:calc(220px * 4/10);border-radius:2px 2px 0 0;" title="E · Ciclo Vital: 4"></div>
+              <div style="flex:1;background:#65A30D;height:calc(220px * 2/10);border-radius:2px 2px 0 0;" title="F · Ciclo Vital: 2"></div>
+              <div style="flex:1;background:#DC2626;height:calc(220px * 2/10);border-radius:2px 2px 0 0;" title="G · Ciclo Vital: 2"></div>
+              <div style="flex:1;background:#DB2777;height:calc(220px * 9/10);border-radius:2px 2px 0 0;" title="H · Ciclo Vital: 9"></div>
+              <div style="flex:1;background:#475569;height:calc(220px * 4/10);border-radius:2px 2px 0 0;" title="I · Ciclo Vital: 4"></div>
+              <div style="flex:1;background:#0D9488;height:calc(220px * 7/10);border-radius:2px 2px 0 0;" title="J · Ciclo Vital: 7"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- X axis labels -->
+        <div style="display:flex;gap:20px;padding:10px 12px 0;">
+          <div style="flex:1;text-align:center;">
+            <div style="font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--text);margin-bottom:4px;">Eje Económico</div>
+            <div style="font-size:11px;color:var(--text-light);line-height:1.4;">Mide el nivel de holgura financiera y capacidad de decisión del hogar.</div>
+            <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:var(--text-light);border-top:1px solid var(--border);padding-top:6px;">
+              <span>0 · Máxima presión</span><span>10 · Alto patrimonio</span>
+            </div>
+          </div>
+          <div style="flex:1;text-align:center;">
+            <div style="font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--text);margin-bottom:4px;">Eje Territorial</div>
+            <div style="font-size:11px;color:var(--text-light);line-height:1.4;">Grado de exposición a dinámicas urbanas (velocidad, oferta, competencia, digitalización).</div>
+            <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:var(--text-light);border-top:1px solid var(--border);padding-top:6px;">
+              <span>0 · Rural arraigado</span><span>10 · Urbano dinámico</span>
+            </div>
+          </div>
+          <div style="flex:1;text-align:center;">
+            <div style="font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--text);margin-bottom:4px;">Eje Ciclo Vital</div>
+            <div style="font-size:11px;color:var(--text-light);line-height:1.4;">Etapa del proyecto vital, condicionando prioridades, riesgos asumidos y lógica de consumo.</div>
+            <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:var(--text-light);border-top:1px solid var(--border);padding-top:6px;">
+              <span>0 · Jóvenes</span><span>10 · Seniors consolidados</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- LEGEND -->
+      <div style="flex-shrink:0;width:200px;padding:16px 20px 16px 0;display:flex;flex-direction:column;gap:7px;border-left:1px solid var(--border);padding-left:20px;">
+        <div style="font-family:var(--font-display);font-weight:700;font-size:12px;color:var(--text);margin-bottom:4px;">Sus marcas de referencia</div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#7B2FBE;flex-shrink:0;"></span>A · City Advantage
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#059669;flex-shrink:0;"></span>B · Upmarket Homeowners
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#EA580C;flex-shrink:0;"></span>C · Aspiring Families
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#2563EB;flex-shrink:0;"></span>D · Affluent Elders
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#D97706;flex-shrink:0;"></span>E · Mid-Range Employees
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#65A30D;flex-shrink:0;"></span>F · Family Economy
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#DC2626;flex-shrink:0;"></span>G · Metro Resilience
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#DB2777;flex-shrink:0;"></span>H · Ageing Locals
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#475569;flex-shrink:0;"></span>I · Urban Workforce
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-mid);">
+          <span style="width:12px;height:12px;border-radius:50%;background:#0D9488;flex-shrink:0;"></span>J · Rural Community
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<div class="section-rule"></div>
+
+<!-- DATOS -->
+<section class="section-wrap" id="datos">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;">
+    <div>
+      <div class="section-label">Base de conocimiento</div>
+      <h2 class="datos-title">
+        66 preguntas.<br>
+        <span class="muted">990 variables.</span><br>
+        6 dimensiones.
+      </h2>
+    </div>
+    <p style="font-size:15px;color:var(--text-mid);line-height:1.75;">Las respuestas de las personas sintéticas no son generadas aleatoriamente: reflejan los <em>overindexes estadísticamente significativos</em> de cada segmento frente al total de la población española, extraídos de 34.381 entrevistas anuales de YouGov.</p>
+  </div>
+  <div class="datos-grid">
+    <div class="dato-item"><div class="dato-num">207</div><div class="dato-title-t">Perfil estructural del hogar</div><div class="dato-desc">Demográficos, composición familiar, vivienda, entorno y contexto laboral.</div></div>
+    <div class="dato-item"><div class="dato-num">81</div><div class="dato-title-t">Finanzas y economía</div><div class="dato-desc">Productos financieros, ahorro, inversión, crédito y actitud hacia los ingresos.</div></div>
+    <div class="dato-item"><div class="dato-num">147</div><div class="dato-title-t">Consumo y retail</div><div class="dato-desc">Hábitos de compra en gran consumo, fidelización y supermercados.</div></div>
+    <div class="dato-item"><div class="dato-num">187</div><div class="dato-title-t">Lifestyle, ocio y bienestar</div><div class="dato-desc">Deportes, aficiones, viajes, salud, videojuegos y entretenimiento cultural.</div></div>
+    <div class="dato-item"><div class="dato-num">74</div><div class="dato-title-t">Ecosistema mediático</div><div class="dato-desc">Consumo de medios, redes sociales, dispositivos y relación con marcas digitales.</div></div>
+    <div class="dato-item"><div class="dato-num">45</div><div class="dato-title-t">Actitudes y valores</div><div class="dato-desc">Sostenibilidad, percepción publicitaria, donaciones y visión del bienestar social.</div></div>
+  </div>
+</section>
+
+<!-- PARA QUÉ -->
+<section class="paraque-wrap" id="paraque">
+  <div class="paraque-inner">
+    <div>
+      <h2 class="paraque-title">Para qué<br>nos pueden<br>ayudar</h2>
+      <p class="paraque-sub">Úsalas para explorar, priorizar y conversar mejor; no para reemplazar evidencia ni decidir solas.</p>
+    </div>
+    <div class="paraque-col">
+      <div class="paraque-col-title"><div class="paraque-icon-si">✦</div>Para que <strong>SÍ</strong></div>
+      <ul class="paraque-list si">
+        <li>Inspirar mensajes, propuestas y journeys.</li>
+        <li>Generar hipótesis para investigación posterior.</li>
+        <li>Enriquecer workshops y sesiones de estrategia.</li>
+        <li>Priorizar segmentos a explorar con más profundidad.</li>
+      </ul>
+    </div>
+    <div class="paraque-col">
+      <div class="paraque-col-title"><div class="paraque-icon-no">✳</div>Para que <strong>NO</strong></div>
+      <ul class="paraque-list no">
+        <li>Sustituir research real o validación con usuarios.</li>
+        <li>Hacer sizing, forecasting o estimaciones cuantitativas.</li>
+        <li>Tomar decisiones sensibles que conllevan inversión.</li>
+        <li>"Demostrar" un insight sin más evidencia.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-wrap">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-title">Empieza a escuchar a la<br><span>población española.</span></h2>
+      <p class="cta-sub">Selecciona un segmento y accede a su persona sintética.<br>Sin filtros. Con datos reales de YouGov.</p>
+    </div>
+    <a href="#segmentos" class="cta-btn">Ver los 10 segmentos →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <p>Segmentación Experian España 2026 · Datos YouGov · Confidencial</p>
+    <p style="margin-top:4px;">¿Dudas o comentarios? <a href="/cdn-cgi/l/email-protection#f080999c9182de9d9393829f8289b0919393959e84858295de939f9d"><span class="__cf_email__" data-cfemail="2b5b42474a5905464848594459526b4a48484e455f5e594e05484446">[email&#160;protected]</span></a></p>
+  </div>
+  <div class="footer-center"><div class="ft-logo">Accenture<span class="song">Song</span></div></div>
+  <div class="footer-right">Confidencial · Uso interno</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const cards = document.querySelectorAll('.seg-card');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.
